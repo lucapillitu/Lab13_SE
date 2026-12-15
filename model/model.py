@@ -72,12 +72,12 @@ class Model:
 
             corrente = parziale[-1]
 
-            for vicino in self._grafo[corrente]:
-                peso_arco = self._grafo[corrente][vicino]["correlazione"]
-                if vicino not in parziale and peso_arco > self.soglia:
-                    parziale.append(vicino)
-                    self.ricorsivo(vicino,peso_arco+peso_parziale)
-                    parziale.pop()
+        for vicino in self._grafo[corrente]:
+            peso_arco = self._grafo[corrente][vicino]["correlazione"]
+            if vicino not in parziale and peso_arco > self.soglia:
+                parziale.append(vicino)
+                self.ricorsivo(parziale,peso_arco+peso_parziale)
+                parziale.pop()
 
 
 

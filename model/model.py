@@ -41,6 +41,11 @@ class Model:
         self._grafo = grafo
         return self._grafo
 
+#Alla pressione del pulsante «Ricerca cammino», individuare mediante un algoritmo ricorsivo il cammino di costo massimo (inteso come somma dei pesi degli archi) che:
+
+#parta dal gene selezionato;
+#attraversi esclusivamente archi di peso maggiore di S;
+#non contenga geni ripetuti.
 
     def ricerca_cammino(self, gene_sorgente, soglia):
         """
@@ -50,4 +55,44 @@ class Model:
         :return: una tupla (cammino, costo), dove cammino è una lista di Gene.
                  Se non si può percorrere alcun arco, ([gene_sorgente], 0).
         """
-        # TODO
+        self.best_path = []
+        self.best_len = None
+
+        for nodo in self._grafo:
+            self.ricorsivo([nodo],0)
+
+        return self.best_path,self.best_len
+
+
+    def ricorsivo(self,parziale,peso_parziale):
+
+        if self.best_len is None or peso_parziale > self.best_len:
+            self.best_len = peso_parziale
+            self.best_path = list(parziale)
+
+            corrente = parziale[-1]
+
+            for vicino in self._grafo[corrente]:
+                if vicino not in parziale:
+                    peso_arco = self._grafo[corrente][vicino]["correlazione"]
+                    parziale.append(vicino)
+                    self.ricorsivo(vicino,peso_arco+peso_parziale)
+                    parziale.pop()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -55,26 +55,26 @@ class Model:
         :return: una tupla (cammino, costo), dove cammino è una lista di Gene.
                  Se non si può percorrere alcun arco, ([gene_sorgente], 0).
         """
+        self.soglia = soglia
         self.best_path = []
-        self.best_len = None
+        self.best_len = 0
 
-        for nodo in self._grafo:
-            self.ricorsivo([nodo],0)
+        self.ricorsivo([gene_sorgente],0)
 
         return self.best_path,self.best_len
 
 
     def ricorsivo(self,parziale,peso_parziale):
 
-        if self.best_len is None or peso_parziale > self.best_len:
+        if peso_parziale > self.best_len:
             self.best_len = peso_parziale
-            self.best_path = list(parziale[0])
+            self.best_path = list(parziale)
 
-            corrente = parziale[0][-1]
+            corrente = parziale[-1]
 
             for vicino in self._grafo[corrente]:
-                if vicino not in parziale:
-                    peso_arco = self._grafo[corrente][vicino]["correlazione"]
+                peso_arco = self._grafo[corrente][vicino]["correlazione"]
+                if vicino not in parziale and peso_arco > self.soglia:
                     parziale.append(vicino)
                     self.ricorsivo(vicino,peso_arco+peso_parziale)
                     parziale.pop()

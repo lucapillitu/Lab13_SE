@@ -70,7 +70,7 @@ class Model:
             self.best_len = peso_parziale
             self.best_path = list(parziale)
 
-            corrente = parziale[-1]
+        corrente = parziale[-1]
 
         for vicino in self._grafo[corrente]:
             peso_arco = self._grafo[corrente][vicino]["correlazione"]

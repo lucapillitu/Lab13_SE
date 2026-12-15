@@ -13,5 +13,5 @@ def main(page: ft.Page):
     my_view.load_interface()
     #push1
 
-
+#G234065
 ft.run(main)

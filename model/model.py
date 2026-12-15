@@ -68,9 +68,9 @@ class Model:
 
         if self.best_len is None or peso_parziale > self.best_len:
             self.best_len = peso_parziale
-            self.best_path = list(parziale)
+            self.best_path = list(parziale[0])
 
-            corrente = parziale[-1]
+            corrente = parziale[0][-1]
 
             for vicino in self._grafo[corrente]:
                 if vicino not in parziale:
